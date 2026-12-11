@@ -5,6 +5,7 @@ import { useAppData } from '@/providers/DataProvider';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { TransactionForm } from '@/components/transactions/TransactionForm';
 import { ExcelImportButton } from '@/components/transactions/ExcelImportButton';
+import { ExcelExportRange } from '@/components/transactions/ExcelExportRange';
 import { Card } from '@/components/ui/Card';
 import { TransactionFormData } from '@/lib/types';
 
@@ -31,6 +32,10 @@ export default function AddTransactionPage() {
 
         <Card padding="md">
           <ExcelImportButton />
+        </Card>
+
+        <Card padding="md">
+          <ExcelExportRange />
         </Card>
       </div>
     </>

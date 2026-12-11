@@ -251,18 +251,30 @@ export function TransactionsScreen() {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <button
-            onClick={() => setShowFilters((s) => !s)}
-            className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-1.5 text-xs text-white/70 hover:bg-white/10 transition"
-          >
-            <span>Filters</span>
-            {activeFilterCount > 0 && (
-              <span className="rounded-full bg-violet-500/30 px-1.5 text-[10px] text-violet-200">
-                {activeFilterCount}
-              </span>
-            )}
-            <span className="text-white/40">{showFilters ? '▴' : '▾'}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowFilters((s) => !s)}
+              className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-1.5 text-xs text-white/70 hover:bg-white/10 transition"
+            >
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="rounded-full bg-violet-500/30 px-1.5 text-[10px] text-violet-200">
+                  {activeFilterCount}
+                </span>
+              )}
+              <span className="text-white/40">{showFilters ? '▴' : '▾'}</span>
+            </button>
+            {/* Whole month, planned included, filters ignored; same columns as the import */}
+            <a
+              href={`/api/export?month=${selectedMonth}`}
+              download
+              title={`Export ${selectedMonth} to Excel`}
+              className="flex items-center gap-1.5 rounded-xl bg-white/5 px-3 py-1.5 text-xs text-white/70 hover:bg-white/10 transition"
+            >
+              <span>⬇</span>
+              <span>Export</span>
+            </a>
+          </div>
           <div className="flex items-center gap-2">
             <PlannedToggle />
             {activeFilterCount > 0 && (
